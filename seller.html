@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z3N - Seller Dashboard</title>
+    <meta name="description" content="Manage your prompts and earnings as a seller on Z3N.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Z3N</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="marketplace.html" class="nav-link">Marketplace</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="help.html" class="nav-link">Help</a>
+            </div>
+            <div class="nav-actions">
+                <span class="user-greeting" id="userGreeting">Loading...</span>
+                <button class="btn btn-ghost" onclick="logout()">Log out</button>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-link" onclick="closeMobileMenu()">Home</a>
+        <a href("marketplace.html" class="mobile-nav-link" onclick="closeMobileMenu()">Marketplace</a>
+        <a href="pricing.html" class="mobile-nav-link" onclick="closeMobileMenu()">Pricing</a>
+        <a href("help.html" class="mobile-nav-link" onclick="closeMobileMenu()">Help</a>
+        <div class="mobile-actions">
+            <button class="btn btn-ghost btn-full" onclick="openModal('loginModal'); closeMobileMenu()">Log in</button>
+            <button class="btn btn-primary btn-full" onclick="openModal('signupModal'); closeMobileMenu()">Sign up</button>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <section class="section" style="padding-top: 4rem; padding-bottom: 2rem;">
+        <div class="container">
+            <h1 class="section-title">Seller Dashboard</h1>
+            <p class="section-subtitle">Manage your prompts and track your earnings</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section class="section" style="padding-top: 0; padding-bottom: 6rem;">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Left Column -->
+                <div class="dashboard-column">
+                    <div class="dashboard-card">
+                        <h2 class="dashboard-card-title">Seller Overview</h2>
+                        <div class="dashboard-card-content">
+                            <div class="seller-info">
+                                <div class="seller-avatar">
+                                    <span class="avatar-initials" id="sellerInitials">??</span>
+                                </div>
+                                <div class="seller-details">
+                                    <h3 id="sellerName">Loading...</h3>
+                                    <p id="sellerEmail" class="text-muted">Loading...</p>
+                                    <span class="seller-status" id="sellerStatus">Verified Seller</span>
+                                </div>
+                            </div>
+                            <div class="seller-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Prompts Listed</span>
+                                    <span class="stat-value" id="promptsListed">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Sales</span>
+                                    <span class="stat-value" id="totalSales">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Earnings</span>
+                                    <span class="stat-value" id="totalEarnings">$0.00</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Pending Payouts</span>
+                                    <span class="stat-value" id="pendingPayouts">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h2 class="dashboard-card-title">Quick Actions</h2>
+                        <div class="dashboard-card-content">
+                            <a href="create.html" class="dashboard-action-btn">
+                                <span class="dashboard-action-icon">&#9998;</span>
+                                <span class="dashboard-action-text">Create New Prompt</span>
+                            </a>
+                            <a href="marketplace.html" class="dashboard-action-btn">
+                                <span class="dashboard-action-icon">&#128202;</span>
+                                <span class="dashboard-action-text">Browse Marketplace</span>
+                            </a>
+                            <a href="#withdraw" class="dashboard-action-btn">
+                                <span class="dashboard-action-icon">&#128176;</span>
+                                <span class="dashboard-action-text">Request Payout</span>
+                            </a>
+                            <a href="#settings" class="dashboard-action-btn">
+                                <span class="dashboard-action-icon">&#128274;</span>
+                                <span class="dashboard-action-text">Account Settings</span>
+                            </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="dashboard-column">
+                    <div class="dashboard-card">
+                        <h2 class="dashboard-card-title">Your Prompts</h2>
+                        <div class="dashboard-card-content" id="sellerPrompts">
+                            <!-- Seller prompts will be loaded here -->
+                            <p class="text-muted">You haven't listed any prompts yet.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h2 class="dashboard-card-title">Recent Sales</h2>
+                        <div class="dashboard-card-content" id="recentSales">
+                            <!-- Recent sales will be loaded here -->
+                            <p class="text-muted">No recent sales yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Withdraw Section -->
+    <section class="section" id="withdraw" style="padding-top: 6rem; padding-bottom: 6rem; background: var(--bg-surface);">
+        <div class="container">
+            <h2 class="section-title">Request Payout</h2>
+            <p class="section-subtitle">Withdraw your earnings to your connected payment method</p>
+            <div class="withdraw-content">
+                <div class="withdraw-info">
+                    <h3>Available Balance</h3>
+                    <p class="balance-amount" id="availableBalance">$0.00</p>
+                    <p class="balance-description">This amount is available for withdrawal to your connected payment method.</p>
+                </div>
+                <div class="withdraw-form">
+                    <form id="withdrawForm">
+                        <div class="form-group">
+                            <label for="withdrawAmount">Amount to Withdraw</label>
+                            <input type="number" id="withdrawAmount" placeholder="Enter amount" min="0.01" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawMethod">Withdrawal Method</label>
+                            <select id="withdrawMethod">
+                                <option value="bank">Bank Transfer</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="lemonsqueezy">LemonSqueezy Balance</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Request Withdrawal</button>
+                    </form>
+                    <div id="withdrawSuccess" class="success" hidden>
+                        <span class="success-icon">&#10003;</span>
+                        Withdrawal request submitted! Funds will be transferred within 3-5 business days.
+                    </div>
+                    <div id="withdrawError" class="error-message" hidden></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">Z3N</a>
+                    <p class="footer-tagline">Prompts That Perform</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <a href="index.html">Home</a>
+                        <a href="marketplace.html">Marketplace</a>
+                        <a href="pricing.html">Pricing</a>
+                        <a href="seller.html">Sell Prompts</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <a href="help.html">Help Center</a>
+                        <a href="support.html">Support</a>
+                        <a href="#">Documentation</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <a href="#">Terms</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Z3N. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals (reused from index.html) -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2 class="modal-title">Welcome back</h2>
+            <p class="modal-subtitle">Sign in to your account</p>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label
